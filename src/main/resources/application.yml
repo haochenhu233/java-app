@@ -1,0 +1,66 @@
+# ============================================================================
+# Config Client Test Application
+# ============================================================================
+# This configuration enables VERBOSE logging for debugging config server
+# communication issues.
+# ============================================================================
+
+spring:
+  application:
+    name: testapp
+
+server:
+  port: 8080
+
+# ============================================================================
+# VERBOSE LOGGING - for debugging config server communication
+# ============================================================================
+logging:
+  level:
+    # Root level
+    root: INFO
+
+    # Spring Cloud Config - MOST IMPORTANT for debugging
+    org.springframework.cloud.config: DEBUG
+    org.springframework.cloud.config.client: DEBUG
+
+    # Spring Cloud Services (Pivotal/VMware specific)
+    io.pivotal.spring.cloud: DEBUG
+    io.pivotal.spring.cloud.config: DEBUG
+
+    # HTTP client communication
+    org.springframework.web.client: DEBUG
+    org.springframework.http: DEBUG
+
+    # OAuth2 token fetching (config server uses OAuth)
+    org.springframework.security.oauth2: DEBUG
+    org.springframework.security.oauth2.client: DEBUG
+
+    # General Spring Boot startup
+    org.springframework.boot: INFO
+    org.springframework.boot.context.config: DEBUG
+
+    # Environment and property sources
+    org.springframework.core.env: DEBUG
+    org.springframework.boot.env: DEBUG
+
+    # Our application
+    com.example.configclient: DEBUG
+
+  # Log pattern with timestamps for easier debugging
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# ============================================================================
+# Actuator endpoints for debugging
+# ============================================================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env,configprops
+  endpoint:
+    health:
+      show-details: always
+    env:
+      show-values: always

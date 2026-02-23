@@ -1,0 +1,65 @@
+# ============================================================================
+# Cloud Foundry Deployment Manifest
+# ============================================================================
+# This manifest deploys the config client test app and binds it to a
+# config-server service.
+#
+# USAGE:
+#   1. Build the app:   ./mvnw clean package -DskipTests
+#   2. Deploy:          cf push
+#
+# TESTING STRATEGY:
+#   Test 1 - Without explicit label (uses manifest below as-is):
+#     cf push
+#     cf logs config-client-test --recent | grep -i label
+#
+#   Test 2 - With explicit label:
+#     cf set-env config-client-test SPRING_CLOUD_CONFIG_LABEL custom-branch
+#     cf restage config-client-test
+#     cf logs config-client-test --recent | grep -i label
+# ============================================================================
+
+applications:
+- name: config-client-test
+  memory: 1G
+  instances: 1
+  path: target/config-client-test-1.0.0.jar
+
+  # Bind to your config server service
+  # Update this name to match your actual config server service instance
+  services:
+  - cs-test   # <-- CHANGE THIS to your config server service name
+
+  # Environment variables
+  env:
+    # Java options for better debugging output
+    JAVA_OPTS: -Djava.security.egd=file:///dev/urandom
+
+    # ========================================================================
+    # CONFIG LABEL TESTING
+    # ========================================================================
+    # Uncomment ONE of these to test explicit label behavior:
+
+    # Option 1: Test with NO explicit label (default behavior)
+    # (leave SPRING_CLOUD_CONFIG_LABEL commented out)
+
+    # Option 2: Test with explicit "master" label
+    # SPRING_CLOUD_CONFIG_LABEL: master
+
+    # Option 3: Test with explicit "main" label
+    # SPRING_CLOUD_CONFIG_LABEL: main
+
+    # Option 4: Test with explicit custom branch
+    # SPRING_CLOUD_CONFIG_LABEL: custom-branch
+    # ========================================================================
+
+    # Enable verbose Spring Cloud Config logging
+    LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_CLOUD_CONFIG: DEBUG
+    LOGGING_LEVEL_IO_PIVOTAL_SPRING_CLOUD: DEBUG
+
+  # Health check
+  health-check-type: http
+  health-check-http-endpoint: /health
+
+  # Random route to avoid conflicts
+  random-route: true

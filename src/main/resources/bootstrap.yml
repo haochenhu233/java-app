@@ -1,0 +1,51 @@
+# ============================================================================
+# Bootstrap Configuration - Loaded BEFORE application.yml
+# ============================================================================
+# This file configures the Spring Cloud Config Client.
+# When deployed to CF and bound to a config-server service, most of these
+# settings will be overridden by VCAP_SERVICES.
+# ============================================================================
+
+spring:
+  application:
+    # This name is used to fetch config from the server
+    # The server will look for files like: testapp.yml, testapp-{profile}.yml
+    name: testapp
+
+  cloud:
+    config:
+      # ========================================================================
+      # IMPORTANT: Label Configuration
+      # ========================================================================
+      # The 'label' determines which Git branch to fetch config from.
+      #
+      # Options:
+      # 1. Not set (commented out) - Server uses its default
+      # 2. Set explicitly here - Always use this branch
+      # 3. Set via env var: SPRING_CLOUD_CONFIG_LABEL=your-branch
+      #
+      # For testing, we leave it commented out to test DEFAULT behavior.
+      # Uncomment to test EXPLICIT label behavior.
+      # ========================================================================
+
+      # label: master
+      # label: main
+      # label: custom-branch
+
+      # Fail fast if config server is unavailable (good for debugging)
+      fail-fast: false
+
+      # Retry settings (disable for faster failure during testing)
+      retry:
+        enabled: false
+
+      # For local testing without CF (will be overridden by service binding)
+      # uri: http://localhost:8888
+
+# ============================================================================
+# Logging during bootstrap phase
+# ============================================================================
+logging:
+  level:
+    org.springframework.cloud.config.client: DEBUG
+    org.springframework.cloud.bootstrap: DEBUG
